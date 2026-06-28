@@ -54,11 +54,20 @@ def merge_sort(values: list) -> None:
 
 if __name__ == "__main__":
     my_list = [54, 26, 93, 17, 77, 31, 44, 55, 20]
+    positions = range(len(my_list))
 
-    plt.plot(range(len(my_list)), my_list)
+    # A bar plot fits this data better than a line plot: the values at each
+    # position are independent, so a line would imply a trend that isn't there.
+    plt.bar(positions, my_list, color="steelblue")
+    plt.title(f"List values before sorting (n = {len(my_list)})")
+    plt.xlabel("Position in list")
+    plt.ylabel("Value")
     plt.show()
 
     merge_sort(my_list)
 
-    plt.plot(range(len(my_list)), my_list)
+    plt.bar(positions, my_list, color="steelblue")
+    plt.title(f"List values after sorting (n = {len(my_list)})")
+    plt.xlabel("Position in list")
+    plt.ylabel("Value")
     plt.show()

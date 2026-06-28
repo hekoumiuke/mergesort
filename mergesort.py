@@ -1,51 +1,64 @@
-def ASSIGNMENT(new_list, i, old_list, j):
-    new_list[i] = old_list[j]
+"""Merge sort implementation with a small demonstration plot.
 
-
-def mergeSort(list_to_sort_by_merge):
-    if (
-        len(list_to_sort_by_merge) > 1
-        and not len(list_to_sort_by_merge) < 1
-        and len(list_to_sort_by_merge) != 0
-    ):
-        mid = len(list_to_sort_by_merge) // 2
-        left = list_to_sort_by_merge[:mid]
-        right = list_to_sort_by_merge[mid:]
-
-        mergeSort(left)
-        mergeSort(right)
-
-        l = 0
-        r = 0
-        i = 0
-
-        while l < len(left) and r < len(right):
-            if left[l] <= right[r]:
-                ASSIGNMENT(new_list=list_to_sort_by_merge, i=i, old_list=left, j=l)
-                l += 1
-            else:
-                ASSIGNMENT(new_list=list_to_sort_by_merge, i=i, old_list=right, j=r)
-                r += 1
-            i += 1
-
-        while l < len(left):
-            list_to_sort_by_merge[i] = left[l]
-            l += 1
-            i += 1
-
-        while r < len(right):
-            list_to_sort_by_merge[i] = right[r]
-            r += 1
-            i += 1
-
+Merge sort is a divide-and-conquer algorithm: it splits the list in half,
+recursively sorts each half, and merges the two sorted halves back together.
+This implementation sorts the list in place (it modifies the input directly).
+"""
 
 import matplotlib.pyplot as plt
 
-my_list = [54, 26, 93, 17, 77, 31, 44, 55, 20]
-x = range(len(my_list))
-plt.plot(x, my_list)
-plt.show()
-mergeSort(my_list)
-x = range(len(my_list))
-plt.plot(x, my_list)
-plt.show()
+
+def merge_sort(values: list) -> None:
+    """Sort a list of numbers in ascending order, in place.
+
+    Args:
+        values: The list of numbers to sort. It is modified directly.
+    """
+    # A list with 0 or 1 element is already sorted.
+    if len(values) <= 1:
+        return
+
+    mid = len(values) // 2
+    left = values[:mid]
+    right = values[mid:]
+
+    merge_sort(left)
+    merge_sort(right)
+
+    left_index = 0
+    right_index = 0
+    merged_index = 0
+
+    # Merge the two sorted halves by repeatedly taking the smaller
+    # of the two current front elements.
+    while left_index < len(left) and right_index < len(right):
+        if left[left_index] <= right[right_index]:
+            values[merged_index] = left[left_index]
+            left_index += 1
+        else:
+            values[merged_index] = right[right_index]
+            right_index += 1
+        merged_index += 1
+
+    # One half may still have leftover elements; copy them over.
+    while left_index < len(left):
+        values[merged_index] = left[left_index]
+        left_index += 1
+        merged_index += 1
+
+    while right_index < len(right):
+        values[merged_index] = right[right_index]
+        right_index += 1
+        merged_index += 1
+
+
+if __name__ == "__main__":
+    my_list = [54, 26, 93, 17, 77, 31, 44, 55, 20]
+
+    plt.plot(range(len(my_list)), my_list)
+    plt.show()
+
+    merge_sort(my_list)
+
+    plt.plot(range(len(my_list)), my_list)
+    plt.show()
